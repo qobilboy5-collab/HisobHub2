@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+svc_hr_text: 'Все процессы, связанные с сотрудниками.',
+svc_reports: 'Разовые отчёты',
+svc_reports_text: 'Специальные отчёты быстро и точно.',
+pricing_title: 'Цены',
+plan_basic: 'BASIC',
+plan_basic_1: 'Базовый учёт',
+plan_basic_2: 'Годовой отчёт',
+plan_standard: 'STANDARD',
+plan_std_1: 'Все функции BASIC',
+plan_std_2: 'Налоговые консультации',
+plan_premium: 'PREMIUM',
+plan_prem_1: 'Все функции',
+plan_prem_2: 'Персональный консультант',
+team_title: 'Наша команда',
+member_1_name: 'Азиз',
+member_1_role: 'Гл. бухгалтер',
+member_2_name: 'Гульбахор',
+member_2_role: 'Налоговый эксперт',
+member_3_name: 'Джавлон',
+member_3_role: 'Кадровый отдел',
+portfolio_title: 'Портфолио & Галерея',
+testimonials_title: 'Отзывы клиентов',
+contact_title: 'Контакты',
+newsletter_title: 'Подписка',
+newsletter_text: 'Оставьте ваш email, мы пришлём новости и напоминания по налогам.',
+map_title: 'Карта',
+contact_form_title: 'Напишите нам',
+contact_form_text: 'Оставьте вопрос, мы ответим в течение 1 рабочего дня.'
+}
+};
+
+
+// initialize language
+let currentLang = 'uz';
+function applyTranslations(lang){
+currentLang = lang;
+document.querySelectorAll('[data-key]').forEach(el=>{
+const key = el.getAttribute('data-key');
+if(translations[lang] && translations[lang][key]) el.innerText = translations[lang][key];
+});
+}
+// wire lang buttons
+document.querySelectorAll('.lang-btn').forEach(btn=>{
+btn.addEventListener('click',()=>{
+applyTranslations(btn.dataset.lang);
+});
+});
+// default
+applyTranslations('uz');
+
+
+// simple fade up observer
+const io = new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('show')})},{threshold:0.12});
+document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+
+
+// testimonials slider
+let tIndex=0;const twrap=document.getElementById('twrap');
+setInterval(()=>{tIndex=(tIndex+1)%3;twrap.style.transform=`translateX(-${tIndex*100}%)`;},5000);
+
+
+// mobile menu
+document.getElementById('hamb').addEventListener('click',()=>{document.getElementById('mobileMenu').classList.toggle('show')});
+
+
+// contact form (demo: uses mailto if no backend)
+document.getElementById('contactForm').addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('name').value;
+const phone=document.getElementById('phone').value;
+const email=document.getElementById('email').value;
+const subject=document.getElementById('subject').value;
+const message=document.getElementById('message').value;
+const body = encodeURIComponent(`Ism: ${name}
+Telefon: ${phone}
+Email: ${email}
+Mavzu: ${subject}
+
+
+${message}`);
+// open mail client
+window.location.href = `mailto:info@hisobhub.uz?subject=${encodeURIComponent(subject||'Website contact')}&body=${body}`;
+});
+
+
+// newsletter
+document.getElementById('newsletterForm').addEventListener('submit',function(e){
+e.preventDefault();
+const email=document.getElementById('newsEmail').value;
+alert('Rahmat! ' + email + ' manziliga yangiliklar uchun ro‘yxatga olindingiz (demo).');
+document.getElementById('newsEmail').value='';
+});
+
+
+// small helper to change brand text if user wants
+window.setBrand = function(name,tag){
+if(name) document.getElementById('brandName').innerText = name;
+if(tag) document.getElementById('brandTag').innerText = tag;
+}
+
+
+</script>
+</body>
+</html>
